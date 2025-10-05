@@ -1,0 +1,25 @@
+name: Cache Example
+
+on:
+  push:
+    branches:
+      - main  # or your default branch
+
+jobs:
+  cache-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: prime-cache-ea0a419
+        id: cache-step
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip  # Example: cache pip dependencies
+          key: cache-ea0a419
+
+      - name: Echo cache hit/miss
+        run: echo "Cache hit: ${{ steps.cache-step.outputs.cache-hit }}"
